@@ -48,6 +48,9 @@
 # @param command
 #   Command(s) to run on detection of event in $path
 #
+# @param user
+#   Create an incron job that is owned by a user.
+#
 # @param custom_content
 #   Custom content to add to /etc/incron.d/$name.
 #   Defining this disables validation on the content and take priority.
@@ -58,6 +61,7 @@ define incron::system_table (
   Optional[Variant[Array[String], String]] $command        = undef,
   Array[String]                            $mask           = ['IN_MODIFY','IN_MOVE','IN_CREATE','IN_DELETE'],
   Optional[String]                         $custom_content = undef
+  Optional[String]                         $user           = undef
 ) {
 
   include 'incron'
@@ -69,6 +73,8 @@ define incron::system_table (
   # all files and then the custom type will recreate them resulting in
   # a non-idempotent loop.
   $_safe_name=simplib::safe_filename($name)
+
+  
   file { "/etc/incron.d/${_safe_name}": ensure => file }
 
   if $custom_content {
