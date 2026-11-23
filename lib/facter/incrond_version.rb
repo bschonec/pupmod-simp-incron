@@ -1,7 +1,7 @@
 # Returns the version of ``incrond`` that is installed
 
 Facter.add('incrond_version') do
-  incrond_cmd = Facter::Util::Resolution.which('incrond')
+  incrond_cmd = Facter::Core::Execution.which('incrond')
   confine { incrond_cmd && File.executable?(incrond_cmd) }
 
   setcode do
